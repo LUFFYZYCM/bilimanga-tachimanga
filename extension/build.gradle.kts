@@ -5,7 +5,7 @@ plugins {
 }
 
 keiyoushi {
-    name = "哔哩漫画"
+    name = "BiliManga"
     versionCode = 1
     contentWarning = ContentWarning.MIXED
     libVersion = "1.6"

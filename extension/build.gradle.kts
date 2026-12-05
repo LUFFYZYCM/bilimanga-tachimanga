@@ -11,6 +11,7 @@ keiyoushi {
     libVersion = "1.6"
 
     source {
+        name = "哔哩漫画"
         lang = "zh"
         baseUrl = "https://www.bilimanga.net"
     }

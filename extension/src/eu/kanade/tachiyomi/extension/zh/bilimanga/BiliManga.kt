@@ -9,8 +9,6 @@ import keiyoushi.annotation.Source
 import keiyoushi.network.Fetch
 import keiyoushi.utils.asJsoup
 import keiyoushi.source.KeiSource
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 
@@ -21,10 +19,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
  * can be handled without depending on another extension's implementation.
  */
 @Source
-class BiliManga : KeiSource() {
-    override val name = "哔哩漫画"
-    override val lang = "zh"
-    override val baseUrl = "https://www.bilimanga.net"
+abstract class BiliManga : KeiSource() {
 
     private val site get() = baseUrl.toHttpUrl()
 

@@ -1,0 +1,55 @@
+name: Build BiliManga extension
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "extension/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out this standalone source
+        uses: actions/checkout@v4
+        with:
+          path: project
+
+      - name: Check out Keiyoushi build toolchain
+        uses: actions/checkout@v4
+        with:
+          repository: keiyoushi/extensions-source
+          path: upstream
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Inject standalone module into build tree
+        run: |
+          mkdir -p upstream/src/zh/bilimanga
+          cp -a project/extension/. upstream/src/zh/bilimanga/
+
+      - name: Build release APK and Tachimanga JAR
+        working-directory: upstream
+        run: ./gradlew :src:zh:bilimanga:assembleRelease --stacktrace
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilimanga-tachimanga-build
+          if-no-files-found: error
+          path: |
+            upstream/src/zh/bilimanga/build/outputs/apk/release/*.apk
+            upstream/src/zh/bilimanga/build/outputs/jar/release/*.jar

@@ -152,7 +152,10 @@ abstract class BiliManga : KeiSource() {
         }
     }
 
-    private val SManga.id: String get() = MANGA_PATH.find(url)?.groupValues?.get(1)\n        ?: throw Exception("无法从漫画链接解析编号")\n\n    companion object {
+    private val SManga.id: String get() = MANGA_PATH.find(url)?.groupValues?.get(1)
+        ?: throw Exception("无法从漫画链接解析编号")
+
+    companion object {
         private const val PAGE_SIZE = 50
         private const val MAX_PAGE_GUARD = 500
         private const val CAPTCHA_SELECTOR = "checkcode.php"

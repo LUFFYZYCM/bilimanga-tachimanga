@@ -119,7 +119,7 @@ abstract class BiliManga : KeiSource() {
                     sequenceOf(it.attr("data-src"), it.attr("data-original"), it.attr("src"))
                         .map(String::trim)
                         .firstOrNull(String::isNotBlank)
-                        ?.let { raw -> link.ownerDocument()?.location()?.toHttpUrl()?.resolve(raw)?.toString() }
+                        ?.let { raw -> document.location().toHttpUrl().resolve(raw)?.toString() }
                 }
             }
         }.distinctBy { it.url }
@@ -152,7 +152,7 @@ abstract class BiliManga : KeiSource() {
         }
     }
 
-    companion object {
+    private val SManga.id: String get() = MANGA_PATH.find(url)?.groupValues?.get(1)\n        ?: throw Exception("无法从漫画链接解析编号")\n\n    companion object {
         private const val PAGE_SIZE = 50
         private const val MAX_PAGE_GUARD = 500
         private const val CAPTCHA_SELECTOR = "checkcode.php"
